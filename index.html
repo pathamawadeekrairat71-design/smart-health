@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -417,54 +416,3 @@ function assess(){
     result.textContent="กรุณาเลือกข้อมูลให้ครบทุกข้อ";
     return;
   }
-
-  if(danger==="yes"){
-    result.textContent="ควรขอความช่วยเหลือฉุกเฉินทันที โทร 1669 ในประเทศไทย อย่ารอผลจากเว็บไซต์";
-  }else if(danger==="unsure"||severity==="severe"){
-    result.textContent="ควรติดต่อบุคลากรทางการแพทย์หรือไปพบแพทย์โดยเร็ว หากอาการแย่ลงให้ขอความช่วยเหลือฉุกเฉิน";
-  }else{
-    result.textContent=
-      "อาการที่เลือก: "+symptom+
-      "\nระยะเวลา: "+duration+
-      "\nระดับความรุนแรง: "+(severity==="mild"?"เล็กน้อย":"ปานกลาง")+
-      "\n\nเว็บไซต์ไม่สามารถระบุสาเหตุของอาการหรือยืนยันความปลอดภัยได้ หากอาการไม่ดีขึ้น แย่ลง หรือมีความกังวล ควรปรึกษาบุคลากรทางการแพทย์";
-  }
-}
-
-function calculateBMI(){
-  const height=Number(document.getElementById("height").value);
-  const weight=Number(document.getElementById("weight").value);
-  const result=document.getElementById("bmiResult");
-
-  result.style.display="block";
-
-  if(!Number.isFinite(height)||!Number.isFinite(weight)||
-     height<100||height>250||weight<10||weight>500){
-    result.textContent="กรุณากรอกส่วนสูง 100–250 เซนติเมตร และน้ำหนัก 10–500 กิโลกรัม";
-    return;
-  }
-
-  const bmi=weight/((height/100)**2);
-  let category="";
-
-  if(bmi<18.5){
-    category="น้ำหนักน้อยกว่าเกณฑ์";
-  }else if(bmi<23){
-    category="อยู่ในเกณฑ์ปกติตามเกณฑ์เอเชีย";
-  }else if(bmi<25){
-    category="น้ำหนักเกิน";
-  }else if(bmi<30){
-    category="อ้วนระดับ 1";
-  }else{
-    category="อ้วนระดับ 2";
-  }
-
-  result.textContent=
-    "ค่า BMI ของคุณ: "+bmi.toFixed(1)+
-    "\nผลตามเกณฑ์ BMI สำหรับผู้ใหญ่ชาวเอเชีย: "+category+
-    "\n\nBMI เป็นเพียงเครื่องมือประเมินเบื้องต้น ไม่ใช่การวินิจฉัยโรค และไม่สามารถบอกปริมาณไขมันหรือสุขภาพโดยรวมได้ทั้งหมด";
-}
-</script>
-
-</body>
-</html>
