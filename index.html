@@ -3,232 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Health | สุขภาพดีเริ่มต้นที่ตัวเรา</title>
+<title>Smart Health | ดูแลสุขภาพอย่างชาญฉลาด</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family:Arial,sans-serif;
-  background:#f2f9fc;
-  color:#24445a;
+  font-family:Arial,"Noto Sans Thai",sans-serif;
+  color:#18334a;
+  background:#f4f9fc;
+  line-height:1.7;
 }
 header{
-  background:linear-gradient(135deg,#168aad,#52b9c8);
-  color:white;
-  text-align:center;
-  padding:38px 18px;
-}
-header h1{font-size:34px;margin:0 0 10px}
-header p{margin:0}
-nav{
   background:white;
-  padding:14px;
-  text-align:center;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  box-shadow:0 2px 12px #1232;
   position:sticky;
   top:0;
+  z-index:10;
 }
-nav a{
-  color:#168aad;
+.logo{font-size:23px;font-weight:bold;color:#087eb5}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#31546b;font-weight:bold}
+nav a:hover{color:#0789c5}
+.hero{
+  padding:65px 8%;
+  background:linear-gradient(120deg,#087eb5,#52c5dc);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.hero-content{max-width:600px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:0 0 15px}
+.hero p{font-size:18px}
+.hero-icon{font-size:100px}
+.btn{
+  display:inline-block;
+  background:white;
+  color:#087eb5;
+  padding:12px 23px;
+  border-radius:30px;
   text-decoration:none;
   font-weight:bold;
-  margin:0 10px;
-  font-size:14px;
-}
-main{max-width:850px;margin:25px auto;padding:15px}
-.card{
-  background:white;
-  padding:25px;
-  border-radius:18px;
-  margin-bottom:20px;
-  box-shadow:0 3px 14px #dceaf0;
-}
-h2{color:#168aad}
-.hero{text-align:center;padding:35px 20px}
-.hero h2{font-size:27px}
-button{
-  background:#168aad;
-  color:white;
   border:0;
-  padding:14px 22px;
-  border-radius:10px;
-  font-size:16px;
   cursor:pointer;
 }
-button:hover{background:#11738e}
-input,select{
+section{padding:48px 7%;scroll-margin-top:90px}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title h2{color:#087eb5;font-size:29px;margin-bottom:5px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  padding:23px;
+  border-radius:18px;
+  box-shadow:0 5px 18px #1231;
+}
+.card-icon{font-size:38px}
+.card h3{color:#087eb5;margin-bottom:5px}
+.form-box{
+  max-width:650px;
+  margin:auto;
+  background:white;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 5px 20px #1232;
+}
+label{display:block;font-weight:bold;margin:15px 0 5px}
+select{
   width:100%;
   padding:13px;
-  margin:8px 0 17px;
-  border:1px solid #c9dce5;
-  border-radius:9px;
+  border:1px solid #b8d4e2;
+  border-radius:10px;
   font-size:16px;
   background:white;
 }
-label{font-weight:bold}
-.notice{
-  background:#fff5e9;
-  border-left:5px solid #e5a13c;
+button.primary{
+  width:100%;
+  margin-top:22px;
   padding:14px;
-  border-radius:8px;
-  line-height:1.6;
+  border:0;
+  border-radius:12px;
+  color:white;
+  background:#0789c5;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
 }
 #result{
   display:none;
   margin-top:20px;
   padding:18px;
-  background:#eaf7f6;
   border-radius:12px;
-  line-height:1.8;
+  background:#eaf6fc;
+  white-space:pre-line;
 }
-.danger{
-  background:#fff0f0!important;
-  border-left:5px solid #d93636;
+.article{border-top:4px solid #42b8d5}
+.notice{
+  background:#fff5e8;
+  border-left:5px solid #e49a30;
+  padding:18px;
+  border-radius:10px;
 }
 footer{
+  background:#123d57;
+  color:white;
   text-align:center;
-  background:#dff1f5;
   padding:25px;
-  line-height:1.7;
+}
+footer p{margin:5px}
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:12px}
+  .hero{text-align:center;justify-content:center;padding:45px 7%}
+  .hero-icon{font-size:70px}
+  section{padding:38px 6%}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>💙 Smart Health</h1>
-  <p>เข้าใจอาการของคุณ ดูแลสุขภาพได้อย่างมั่นใจ</p>
+  <div class="logo">💙 Smart Health</div>
+  <nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#assessment">ประเมินอาการ</a>
+    <a href="#knowledge">ความรู้สุขภาพ</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">หน้าแรก</a>
-  <a href="#check">ประเมินอาการ</a>
-  <a href="#knowledge">ความรู้สุขภาพ</a>
-</nav>
-
 <main>
-<section class="card hero" id="home">
-  <h2>ยินดีต้อนรับสู่ Smart Health</h2>
-  <p>พื้นที่ให้ความรู้สุขภาพและช่วยให้คุณเข้าใจอาการเบื้องต้น</p>
-  <p>ดูแลสุขภาพของคุณได้ง่าย ๆ เริ่มต้นที่นี่</p>
-  <button onclick="document.getElementById('check').scrollIntoView({behavior:'smooth'})">
-    เริ่มประเมินอาการ
-  </button>
-</section>
-
-<section class="card" id="check">
-  <h2>🩺 ประเมินอาการเบื้องต้น</h2>
-  <p>กรุณาตอบคำถามตามอาการของคุณ</p>
-
-  <div class="notice">
-    <strong>⚠️ ตรวจสอบก่อนเริ่ม</strong><br>
-    หากมีอาการหายใจลำบากรุนแรง เจ็บหน้าอกรุนแรง หมดสติ หรือสับสนเฉียบพลัน ให้โทร 1669 เพื่อขอความช่วยเหลือฉุกเฉินทันที
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>สุขภาพดี เริ่มต้นได้ที่ตัวคุณ</h1>
+    <p>Smart Health ตัวช่วยให้คุณเรียนรู้เรื่องสุขภาพ
+    และใส่ใจดูแลตัวเองในทุกวัน</p>
+    <a class="btn" href="#assessment">เริ่มต้นใช้งาน →</a>
   </div>
-
-  <br>
-  <label>1. คุณมีอาการอะไร?</label>
-  <select id="symptom">
-    <option value="">-- เลือกอาการ --</option>
-    <option value="มีไข้">มีไข้</option>
-    <option value="ปวดหัว">ปวดหัว</option>
-    <option value="ไอ">ไอ</option>
-    <option value="เจ็บคอ">เจ็บคอ</option>
-    <option value="ปวดท้อง">ปวดท้อง</option>
-  </select>
-
-  <label>2. มีอาการมานานเท่าใด?</label>
-  <select id="duration">
-    <option value="">-- เลือกระยะเวลา --</option>
-    <option>ไม่เกิน 1 วัน</option>
-    <option>2-3 วัน</option>
-    <option>4-7 วัน</option>
-    <option>มากกว่า 7 วัน</option>
-  </select>
-
-  <label>3. อาการรุนแรงระดับใด?</label>
-  <select id="severity">
-    <option value="">-- เลือกระดับ --</option>
-    <option value="เล็กน้อย">เล็กน้อย</option>
-    <option value="ปานกลาง">ปานกลาง</option>
-    <option value="รุนแรง">รุนแรง</option>
-  </select>
-
-  <label>4. มีสัญญาณอันตรายหรือไม่?</label>
-  <select id="danger">
-    <option value="">-- กรุณาเลือก --</option>
-    <option value="yes">มีอาการฉุกเฉินที่กล่าวไว้ข้างต้น</option>
-    <option value="no">ไม่มีอาการดังกล่าว</option>
-    <option value="unsure">ไม่แน่ใจ</option>
-  </select>
-
-  <button onclick="checkHealth()">ส่งข้อมูลเพื่อดูคำแนะนำ</button>
-
-  <div id="result" aria-live="polite"></div>
+  <div class="hero-icon">🩺</div>
 </section>
 
-<section class="card" id="knowledge">
-  <h2>📚 ความรู้สุขภาพ</h2>
-  <h3>💧 การดื่มน้ำ</h3>
-  <p>ดื่มน้ำให้เพียงพอและเหมาะสมกับร่างกาย</p>
-  <h3>🥗 การรับประทานอาหาร</h3>
-  <p>เลือกรับประทานอาหารให้หลากหลายและครบหมู่</p>
-  <h3>🏃 การออกกำลังกาย</h3>
-  <p>เคลื่อนไหวร่างกายอย่างเหมาะสมกับสุขภาพ</p>
-  <h3>😴 การพักผ่อน</h3>
-  <p>นอนหลับให้เพียงพอและเป็นเวลา</p>
+<section>
+  <div class="section-title">
+    <h2>บริการของเรา</h2>
+    <p>เครื่องมือเพื่อส่งเสริมการดูแลสุขภาพ</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🩺</div>
+      <h3>ประเมินอาการเบื้องต้น</h3>
+      <p>ตอบคำถามเกี่ยวกับอาการเพื่อรับข้อมูลและคำแนะนำเบื้องต้น</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>ความรู้สุขภาพ</h3>
+      <p>เรียนรู้วิธีดูแลสุขภาพและป้องกันโรคในชีวิตประจำวัน</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">❤️</div>
+      <h3>ใส่ใจสุขภาพ</h3>
+      <p>เริ่มต้นสร้างพฤติกรรมที่ดีเพื่อสุขภาพที่แข็งแรง</p>
+    </div>
+  </div>
 </section>
 
-<section class="card">
-  <h2>เกี่ยวกับ Smart Health</h2>
-  <p>Smart Health เป็นเว็บไซต์ให้ข้อมูลสุขภาพและช่วยประเมินความเร่งด่วนเบื้องต้น ไม่ใช่เครื่องมือวินิจฉัยโรค และไม่สามารถใช้แทนคำแนะนำจากแพทย์ได้</p>
+<section id="assessment">
+  <div class="section-title">
+    <h2>ประเมินอาการเบื้องต้น</h2>
+    <p>เลือกข้อมูลอาการของคุณเพื่อรับคำแนะนำทั่วไป</p>
+  </div>
+  <div class="form-box">
+    <label for="symptom">1. คุณมีอาการอะไร?</label>
+    <select id="symptom">
+      <option value="">-- เลือกอาการ --</option>
+      <option>มีไข้</option>
+      <option>ปวดศีรษะ</option>
+      <option>ไอ</option>
+      <option>เจ็บคอ</option>
+      <option>ปวดท้อง</option>
+      <option>อาการอื่น ๆ</option>
+    </select>
+
+    <label for="duration">2. มีอาการมานานเท่าไร?</label>
+    <select id="duration">
+      <option value="">-- เลือกระยะเวลา --</option>
+      <option>ไม่เกิน 1 วัน</option>
+      <option>2–3 วัน</option>
+      <option>4–7 วัน</option>
+      <option>มากกว่า 7 วัน</option>
+    </select>
+
+    <label for="severity">3. ระดับความรุนแรงของอาการ</label>
+    <select id="severity">
+      <option value="">-- เลือกระดับ --</option>
+      <option value="mild">เล็กน้อย</option>
+      <option value="moderate">ปานกลาง</option>
+      <option value="severe">รุนแรง</option>
+    </select>
+
+    <label for="danger">4. มีอาการอันตรายหรือไม่?</label>
+    <select id="danger">
+      <option value="">-- เลือกคำตอบ --</option>
+      <option value="yes">มี เช่น หายใจลำบากมาก เจ็บหน้าอกรุนแรง หมดสติ หรือชัก</option>
+      <option value="no">ไม่มีอาการเหล่านี้</option>
+      <option value="unsure">ไม่แน่ใจ</option>
+    </select>
+
+    <button class="primary" onclick="assess()">ส่งข้อมูลเพื่อดูคำแนะนำ</button>
+    <div id="result" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="knowledge">
+  <div class="section-title">
+    <h2>ความรู้สุขภาพ</h2>
+    <p>ดูแลตัวเองง่าย ๆ ได้ทุกวัน</p>
+  </div>
+  <div class="cards">
+    <div class="card article">
+      <div class="card-icon">💧</div>
+      <h3>ดื่มน้ำให้เพียงพอ</h3>
+      <p>ดื่มน้ำอย่างสม่ำเสมอ และปรับปริมาณให้เหมาะสมกับร่างกายและกิจกรรม</p>
+    </div>
+    <div class="card article">
+      <div class="card-icon">🥗</div>
+      <h3>รับประทานอาหารที่มีประโยชน์</h3>
+      <p>เลือกอาหารหลากหลาย เพิ่มผักและผลไม้ และลดอาหารหวานจัด เค็มจัด</p>
+    </div>
+    <div class="card article">
+      <div class="card-icon">🏃</div>
+      <h3>ออกกำลังกาย</h3>
+      <p>เคลื่อนไหวร่างกายอย่างเหมาะสมและสม่ำเสมอ</p>
+    </div>
+    <div class="card article">
+      <div class="card-icon">😴</div>
+      <h3>พักผ่อนให้เพียงพอ</h3>
+      <p>จัดเวลานอนให้สม่ำเสมอและเหมาะสมกับวัย</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="notice">
+    <strong>⚠️ ข้อควรทราบ</strong>
+    <p>Smart Health เป็นเว็บไซต์ให้ข้อมูลสุขภาพเพื่อการศึกษา
+    ไม่ใช่เครื่องมือวินิจฉัยโรคหรือทดแทนคำแนะนำจากบุคลากรทางการแพทย์
+    หากมีอาการรุนแรงหรือกังวล ควรพบแพทย์</p>
+    <p>หากมีเหตุฉุกเฉินทางการแพทย์ในประเทศไทย โทร 1669</p>
+  </div>
 </section>
 </main>
 
 <footer>
-  💙 Smart Health<br>
-  สุขภาพดีเริ่มต้นที่ตัวเรา
+  <p><strong>💙 Smart Health</strong></p>
+  <p>ดูแลสุขภาพอย่างชาญฉลาด เพื่อคุณภาพชีวิตที่ดี</p>
+  <p>© 2026 Smart Health</p>
 </footer>
 
 <script>
-function checkHealth(){
-  const symptom=document.getElementById('symptom').value;
-  const duration=document.getElementById('duration').value;
-  const severity=document.getElementById('severity').value;
-  const danger=document.getElementById('danger').value;
-  const result=document.getElementById('result');
+function assess(){
+  const symptom=document.getElementById("symptom").value;
+  const duration=document.getElementById("duration").value;
+  const severity=document.getElementById("severity").value;
+  const danger=document.getElementById("danger").value;
+  const result=document.getElementById("result");
 
-  result.style.display='block';
-  result.className='';
+  result.style.display="block";
 
   if(!symptom||!duration||!severity||!danger){
-    result.textContent='กรุณาตอบคำถามให้ครบทุกข้อ';
+    result.textContent="กรุณาเลือกคำตอบให้ครบทุกข้อก่อนส่งข้อมูล";
     return;
   }
 
-  if(danger==='yes'){
-    result.className='danger';
-    result.innerHTML=
-      '<h3>🚨 ควรขอความช่วยเหลือฉุกเฉินทันที</h3>'+
-      'โทร 1669 หรือไปห้องฉุกเฉิน อย่ารอผลประเมินจากเว็บไซต์';
-    return;
+  if(danger==="yes"){
+    result.textContent="ควรขอความช่วยเหลือฉุกเฉินทันที โทร 1669 ในประเทศไทย อย่ารอผลจากเว็บไซต์";
+  }else if(danger==="unsure"||severity==="severe"){
+    result.textContent="ควรติดต่อบุคลากรทางการแพทย์หรือไปพบแพทย์โดยเร็ว หากอาการแย่ลงหรือรู้สึกไม่ปลอดภัย ให้ขอความช่วยเหลือฉุกเฉิน";
+  }else{
+    result.textContent="ข้อมูลที่คุณเลือก: "+symptom+
+    "\nระยะเวลา: "+duration+
+    "\nระดับความรุนแรง: "+(severity==="mild"?"เล็กน้อย":"ปานกลาง")+
+    "\n\nเว็บไซต์นี้ไม่สามารถระบุสาเหตุของอาการหรือยืนยันว่าปลอดภัยได้ หากอาการไม่ดีขึ้น แย่ลง หรือมีความกังวล ควรปรึกษาบุคลากรทางการแพทย์";
   }
-
-  if(danger==='unsure'||severity==='รุนแรง'){
-    result.className='danger';
-    result.innerHTML=
-      '<h3>⚠️ ควรได้รับการประเมินจากบุคลากรทางการแพทย์โดยเร็ว</h3>'+
-      'หากอาการรุนแรงขึ้นหรือสงสัยว่าเป็นเหตุฉุกเฉิน โทร 1669';
-    return;
-  }
-
-  result.innerHTML=
-    '<h3>ผลการบันทึกอาการเบื้องต้น</h3>'+
-    '<p>อาการ: '+symptom+'</p>'+
-    '<p>ระยะเวลา: '+duration+'</p>'+
-    '<p>ความรุนแรงที่รายงาน: '+severity+'</p>'+
-    '<hr>'+
-    '<p>เว็บไซต์ยังไม่สามารถระบุสาเหตุของอาการหรือยืนยันความปลอดภัยได้</p>'+
-    '<p>ควรพักผ่อน ดื่มน้ำให้เหมาะสม และสังเกตอาการ หากอาการไม่ดีขึ้น แย่ลง หรือมีความกังวล ควรพบแพทย์</p>'+
-    '<p><strong>หมายเหตุ:</strong> ผลนี้ไม่ใช่การวินิจฉัยโรค</p>';
 }
 </script>
 </body>
