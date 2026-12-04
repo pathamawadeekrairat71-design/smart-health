@@ -1,52 +1,192 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087ac7">
 <title>Smart Health | สุขภาพดีเริ่มต้นที่ตัวคุณ</title>
+
 <style>
-:root{--blue:#1479c9;--navy:#123b61;--pale:#eaf6ff;--green:#15966b;--ink:#20364a}
+:root{
+--blue:#1479c9;
+--navy:#123b61;
+--pale:#eaf6ff;
+--green:#15966b;
+--ink:#20364a;
+--red:#c53c48;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,"Tahoma",sans-serif;background:#f5f9fd;color:var(--ink);line-height:1.7}
-header{background:linear-gradient(120deg,#087ac7,#42b9dc);color:white;padding:24px 18px}
+body{
+margin:0;
+font-family:Arial,"Tahoma",sans-serif;
+background:#f5f9fd;
+color:var(--ink);
+line-height:1.7;
+}
+header{
+background:linear-gradient(120deg,#087ac7,#42b9dc);
+color:white;
+padding:24px 18px;
+}
 .top{max-width:1100px;margin:auto}
 .logo{font-size:27px;font-weight:bold}
-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none;padding:7px 12px;border-radius:20px;background:#ffffff26;font-size:14px}
+nav{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-top:15px;
+}
+nav a{
+color:white;
+text-decoration:none;
+padding:7px 12px;
+border-radius:20px;
+background:#ffffff26;
+font-size:14px;
+}
 nav a:hover{background:#ffffff48}
-.hero{max-width:1100px;margin:25px auto;padding:38px 22px;border-radius:22px;background:linear-gradient(120deg,#dff4ff,#fff);text-align:center}
-.hero h1{font-size:clamp(27px,5vw,42px);color:var(--navy);margin:5px}
+.hero{
+max-width:1100px;
+margin:25px auto;
+padding:38px 22px;
+border-radius:22px;
+background:linear-gradient(120deg,#dff4ff,#fff);
+text-align:center;
+}
+.hero h1{
+font-size:clamp(27px,5vw,42px);
+color:var(--navy);
+margin:5px;
+}
 .hero p{color:#48677f}
-main{max-width:1100px;margin:auto;padding:12px 16px 40px}
-section{scroll-margin-top:15px;margin:24px 0}
+main{
+max-width:1100px;
+margin:auto;
+padding:12px 16px 40px;
+}
+section{
+scroll-margin-top:15px;
+margin:24px 0;
+}
 h2{color:var(--navy);font-size:23px}
 h3{color:var(--navy);margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:17px;box-shadow:0 3px 15px #1b527b12;border:1px solid #e7eff6}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;
+}
+.card{
+background:white;
+padding:20px;
+border-radius:17px;
+box-shadow:0 3px 15px #1b527b12;
+border:1px solid #e7eff6;
+}
 .card p{margin:6px 0}
 .icon{font-size:30px}
-button,.btn{background:var(--blue);color:white;border:0;padding:11px 16px;border-radius:10px;font-size:15px;cursor:pointer;margin:4px 2px}
+button,.btn{
+background:var(--blue);
+color:white;
+border:0;
+padding:11px 16px;
+border-radius:10px;
+font-size:15px;
+cursor:pointer;
+margin:4px 2px;
+}
 button:hover{filter:brightness(.93)}
 button.secondary{background:#e5f2fc;color:#135d96}
 button.green{background:var(--green)}
-button.red{background:#c53c48}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccdbe7;border-radius:9px;font-size:16px;margin:5px 0 12px;background:white;color:var(--ink)}
+button.red{background:var(--red)}
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccdbe7;
+border-radius:9px;
+font-size:16px;
+margin:5px 0 12px;
+background:white;
+color:var(--ink);
+}
+input[type=checkbox],input[type=radio]{
+width:auto;
+margin-right:7px;
+}
 label{font-weight:bold;font-size:14px}
-.result{background:#eaf7ff;border-left:4px solid var(--blue);padding:14px;border-radius:8px;margin-top:12px;white-space:pre-line}
+.result{
+background:#eaf7ff;
+border-left:4px solid var(--blue);
+padding:14px;
+border-radius:8px;
+margin-top:12px;
+white-space:pre-line;
+}
 .muted{color:#657c8e;font-size:13px}
-.progress{height:13px;background:#e5edf4;border-radius:20px;overflow:hidden;margin:10px 0}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#1a9fce,#20b985);transition:.3s}
+.progress{
+height:13px;
+background:#e5edf4;
+border-radius:20px;
+overflow:hidden;
+margin:10px 0;
+}
+.bar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#1a9fce,#20b985);
+transition:.3s;
+}
 .big{font-size:30px;font-weight:bold;color:var(--blue)}
 .item{padding:10px 0;border-bottom:1px solid #e9eff4}
-footer{text-align:center;background:#123b61;color:white;padding:25px 15px}
-.notice{background:#fff6df;padding:13px;border-radius:10px;color:#745317;font-size:14px}
-.danger{background:#fff0f0;border-left:4px solid #d33;padding:14px;border-radius:8px}
+footer{
+text-align:center;
+background:#123b61;
+color:white;
+padding:25px 15px;
+}
+.notice{
+background:#fff6df;
+padding:13px;
+border-radius:10px;
+color:#745317;
+font-size:14px;
+}
+.danger{
+background:#fff0f0;
+border-left:4px solid #d33;
+padding:14px;
+border-radius:8px;
+}
+.safe{
+background:#eaf8f0;
+border-left:4px solid var(--green);
+padding:14px;
+border-radius:8px;
+}
 .small{font-size:13px}
-a{color:#087ac7}
+.hidden{display:none!important}
+.checkline{
+display:block;
+font-weight:normal;
+margin:8px 0;
+}
+.subheading{
+border-bottom:2px solid #e5f0f7;
+padding-bottom:8px;
+}
+@media(max-width:600px){
+header{padding:18px 13px}
+.hero{margin:15px 10px;padding:25px 15px}
+main{padding:8px 12px 30px}
+nav{gap:6px}
+nav a{font-size:12px;padding:7px 9px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="top">
 <div class="logo">💙 Smart Health</div>
@@ -55,11 +195,19 @@ a{color:#087ac7}
 <a href="#home">หน้าแรก</a>
 <a href="#services">บริการ</a>
 <a href="#symptom">ประเมินอาการ</a>
+<a href="#guide">คู่มืออาการ</a>
+<a href="#temperature">อุณหภูมิ</a>
+<a href="#diary">บันทึกอาการ</a>
+<a href="#healthHistory">ประวัติสุขภาพ</a>
 <a href="#bmi">BMI</a>
 <a href="#water">ดื่มน้ำ</a>
 <a href="#exercise">ออกกำลังกาย</a>
-<a href="#knowledge">ความรู้</a>
+<a href="#reminder">แจ้งเตือน</a>
+<a href="#firstaid">ปฐมพยาบาล</a>
+<a href="#medicine">ความรู้เรื่องยา</a>
+<a href="#nutrition">โภชนาการ</a>
 <a href="#quiz">แบบทดสอบ</a>
+<a href="#feedback">ความคิดเห็น</a>
 <a href="#about">เกี่ยวกับเรา</a>
 </nav>
 </div>
@@ -73,10 +221,17 @@ a{color:#087ac7}
 </div>
 
 <main>
+
+<!-- บริการ -->
 <section id="services">
 <h2>🌟 บริการของเรา</h2>
 <div class="grid">
-<div class="card"><div class="icon">🩺</div><h3>ประเมินอาการ</h3><p>บันทึกอาการเบื้องต้นและดูคำแนะนำด้านความปลอดภัย</p><a href="#symptom">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">🩺</div><h3>ประเมินอาการ</h3><p>เลือกตำแหน่งและบันทึกอาการเพื่อรับคำแนะนำทั่วไป</p><a href="#symptom">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">📖</div><h3>คู่มือดูแลอาการ</h3><p>เรียนรู้วิธีดูแลอาการเจ็บป่วยที่พบบ่อย</p><a href="#guide">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">🌡️</div><h3>บันทึกอุณหภูมิ</h3><p>ติดตามอุณหภูมิร่างกาย</p><a href="#temperature">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">📝</div><h3>บันทึกอาการ</h3><p>ติดตามอาการและการฟื้นตัว</p><a href="#diary">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">💊</div><h3>ความรู้เรื่องยา</h3><p>เรียนรู้การใช้ยาอย่างปลอดภัย</p><a href="#medicine">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">📋</div><h3>ประวัติสุขภาพ</h3><p>ตรวจสอบประวัติที่เคยบันทึก</p><a href="#healthHistory">ไปใช้งาน →</a></div>
 <div class="card"><div class="icon">⚖️</div><h3>คำนวณ BMI</h3><p>คำนวณดัชนีมวลกายสำหรับผู้ใหญ่</p><a href="#bmi">ไปใช้งาน →</a></div>
 <div class="card"><div class="icon">💧</div><h3>ติดตามการดื่มน้ำ</h3><p>บันทึกจำนวนแก้วน้ำในแต่ละวัน</p><a href="#water">ไปใช้งาน →</a></div>
 <div class="card"><div class="icon">🏃</div><h3>ออกกำลังกาย</h3><p>บันทึกกิจกรรมและระยะเวลา</p><a href="#exercise">ไปใช้งาน →</a></div>
@@ -84,103 +239,267 @@ a{color:#087ac7}
 <div class="card"><div class="icon">🚑</div><h3>ปฐมพยาบาล</h3><p>เรียนรู้วิธีรับมือเหตุฉุกเฉินเบื้องต้น</p><a href="#firstaid">ไปใช้งาน →</a></div>
 <div class="card"><div class="icon">🥗</div><h3>โภชนาการ</h3><p>เรียนรู้การรับประทานอาหารให้หลากหลาย</p><a href="#nutrition">ไปใช้งาน →</a></div>
 <div class="card"><div class="icon">🧠</div><h3>ทดสอบความรู้</h3><p>ตอบคำถามและตรวจคะแนนสุขภาพ</p><a href="#quiz">ไปใช้งาน →</a></div>
-<div class="card"><div class="icon">⭐</div><h3>ความคิดเห็น</h3><p>ให้คะแนนและเสนอแนะแนวทางพัฒนาเว็บไซต์</p><a href="#feedback">ไปใช้งาน →</a></div>
+<div class="card"><div class="icon">⭐</div><h3>ความคิดเห็น</h3><p>ให้คะแนนและเสนอแนะแนวทางพัฒนา</p><a href="#feedback">ไปใช้งาน →</a></div>
 </div>
 </section>
 
+<!-- ประเมินอาการ -->
 <section id="symptom">
-<h2>🩺 ประเมินอาการเบื้องต้น</h2>
+<h2>🩺 ระบบประเมินอาการเบื้องต้น</h2>
 <div class="card">
-<p>เลือกข้อมูลเพื่อรับคำแนะนำทั่วไป ระบบนี้ไม่สามารถวินิจฉัยโรคได้</p>
+<p>กรอกข้อมูลตามอาการจริงเพื่อรับคำแนะนำทั่วไป ระบบนี้ไม่สามารถวินิจฉัยโรคได้</p>
+
+<label>ตำแหน่งที่มีอาการ</label>
+<select id="bodyLocation">
+<option value="">-- เลือกตำแหน่ง --</option>
+<option>ศีรษะ</option>
+<option>ดวงตาและหู</option>
+<option>จมูกและลำคอ</option>
+<option>หน้าอก</option>
+<option>ช่องท้อง</option>
+<option>หลัง</option>
+<option>แขนและมือ</option>
+<option>ขาและเท้า</option>
+<option>ทั่วร่างกาย</option>
+</select>
+
 <label>อาการที่พบ</label>
 <select id="symptomType">
 <option value="">-- เลือกอาการ --</option>
-<option>มีไข้</option><option>ปวดศีรษะ</option><option>ไอ</option><option>เจ็บคอ</option><option>ปวดท้อง</option><option>อ่อนเพลีย</option><option>อื่น ๆ</option>
+<option value="fever">มีไข้</option>
+<option value="headache">ปวดศีรษะ</option>
+<option value="cough">ไอ</option>
+<option value="throat">เจ็บคอ</option>
+<option value="stomach">ปวดท้อง</option>
+<option value="tired">อ่อนเพลีย</option>
+<option value="diarrhea">ท้องเสีย</option>
+<option value="dizzy">เวียนศีรษะ</option>
+<option value="vomit">คลื่นไส้หรืออาเจียน</option>
+<option value="rash">ผื่นคัน</option>
+<option value="chest">เจ็บหน้าอก</option>
+<option value="breath">หายใจลำบาก</option>
+<option value="other">อื่น ๆ</option>
 </select>
+
+<label>อธิบายอาการเพิ่มเติม</label>
+<textarea id="extraSymptoms" placeholder="เช่น ปวดบริเวณหน้าผาก ไอแห้ง หรือมีอาการหนาวสั่น"></textarea>
+
 <label>ระยะเวลาที่มีอาการ</label>
-<select id="duration"><option>ไม่เกิน 1 วัน</option><option>2–3 วัน</option><option>4–7 วัน</option><option>มากกว่า 7 วัน</option></select>
+<select id="duration">
+<option>ไม่เกิน 1 วัน</option>
+<option>2–3 วัน</option>
+<option>4–7 วัน</option>
+<option>มากกว่า 7 วัน</option>
+</select>
+
 <label>ระดับความรุนแรง</label>
-<select id="severity"><option>เล็กน้อย</option><option>ปานกลาง</option><option>รุนแรง</option></select>
-<label>มีสัญญาณอันตรายหรือไม่ เช่น หายใจลำบาก หมดสติ เจ็บหน้าอกรุนแรง</label>
-<select id="danger"><option value="no">ไม่มี</option><option value="yes">มี</option><option value="unknown">ไม่แน่ใจ</option></select>
-<button onclick="assess()">ประเมินข้อมูล</button>
+<select id="severity">
+<option>เล็กน้อย</option>
+<option>ปานกลาง</option>
+<option>รุนแรง</option>
+</select>
+
+<label>อาการร่วมอื่น ๆ</label>
+<select id="otherSymptoms">
+<option>ไม่มีอาการร่วมที่ระบุ</option>
+<option>คลื่นไส้หรืออาเจียน</option>
+<option>หนาวสั่น</option>
+<option>ปวดเมื่อยตามตัว</option>
+<option>เบื่ออาหาร</option>
+<option>นอนไม่หลับ</option>
+</select>
+
+<h3 class="subheading">🚨 ตรวจสอบสัญญาณอันตราย</h3>
+<p class="muted">หากมีข้อใดข้อหนึ่ง โดยเฉพาะอาการที่กำลังเกิดขึ้นอย่างรุนแรง ให้ขอความช่วยเหลือฉุกเฉิน</p>
+
+<label class="checkline"><input type="checkbox" class="warningSymptom" value="หายใจลำบาก"> หายใจลำบากหรือหอบเหนื่อยมาก</label>
+<label class="checkline"><input type="checkbox" class="warningSymptom" value="เจ็บหน้าอกรุนแรง"> เจ็บหน้าอกรุนแรง</label>
+<label class="checkline"><input type="checkbox" class="warningSymptom" value="หมดสติหรือชัก"> หมดสติหรือชัก</label>
+<label class="checkline"><input type="checkbox" class="warningSymptom" value="หน้าเบี้ยว แขนขาอ่อนแรง หรือพูดไม่ชัด"> หน้าเบี้ยว แขนขาอ่อนแรง หรือพูดไม่ชัด</label>
+<label class="checkline"><input type="checkbox" class="warningSymptom" value="เลือดออกมากผิดปกติ"> เลือดออกมากผิดปกติ</label>
+
+<label>ไม่แน่ใจว่ามีสัญญาณอันตรายหรือไม่</label>
+<select id="danger">
+<option value="no">ไม่มีข้อที่ระบุ</option>
+<option value="unknown">ไม่แน่ใจ</option>
+</select>
+
+<button onclick="assess()">ประเมินอาการ</button>
 <div id="symptomResult" class="result" hidden></div>
 </div>
 </section>
 
+<!-- คู่มืออาการ -->
+<section id="guide">
+<h2>📖 คู่มือดูแลอาการเบื้องต้น</h2>
+<div class="card">
+<label>ค้นหาอาการที่ต้องการ</label>
+<input id="guideSearch" placeholder="พิมพ์ชื่ออาการ เช่น ปวดหัว ไข้ ไอ" oninput="searchGuides()">
+<div id="guideList" class="grid"></div>
+</div>
+</section>
+
+<!-- อุณหภูมิ -->
+<section id="temperature">
+<h2>🌡️ ระบบบันทึกอุณหภูมิร่างกาย</h2>
+<div class="card">
+<label>อุณหภูมิ (องศาเซลเซียส)</label>
+<input type="number" id="bodyTemp" step="0.1" min="30" max="45" placeholder="เช่น 37.5">
+<label>หมายเหตุ</label>
+<input id="tempNote" placeholder="เช่น มีอาการหนาวสั่น">
+<button onclick="saveTemperature()">บันทึกอุณหภูมิ</button>
+<div id="tempResult" class="result" hidden></div>
+<p class="muted">อุณหภูมิร่างกายเปลี่ยนแปลงได้ตามเวลา วิธีวัด และบุคคล หากรู้สึกไม่สบายควรพิจารณาอาการร่วมด้วย ไม่ใช้ตัวเลขเพียงอย่างเดียวตัดสินความปลอดภัย</p>
+</div>
+</section>
+
+<!-- บันทึกอาการ -->
+<section id="diary">
+<h2>📝 ระบบบันทึกอาการรายวัน</h2>
+<div class="card">
+<label>รายละเอียดอาการ</label>
+<textarea id="diaryText" placeholder="อธิบายอาการที่พบ"></textarea>
+
+<label>ระดับความรุนแรง</label>
+<select id="diaryLevel">
+<option>เล็กน้อย</option>
+<option>ปานกลาง</option>
+<option>รุนแรง</option>
+</select>
+
+<label>อาการเปลี่ยนแปลงอย่างไร</label>
+<select id="diaryProgress">
+<option>ยังไม่เปลี่ยนแปลง</option>
+<option>ดีขึ้น</option>
+<option>แย่ลง</option>
+</select>
+
+<button onclick="saveDiary()">บันทึกอาการ</button>
+<div id="diaryResult" class="result" hidden></div>
+</div>
+</section>
+
+<!-- ประวัติ -->
+<section id="healthHistory">
+<h2>📋 ประวัติสุขภาพของฉัน</h2>
+<div class="card">
+<h3>ประวัติการประเมินอาการ</h3>
+<div id="assessmentHistory">ยังไม่มีข้อมูล</div>
+<h3>ประวัติอุณหภูมิ</h3>
+<div id="temperatureHistory">ยังไม่มีข้อมูล</div>
+<h3>ประวัติบันทึกอาการ</h3>
+<div id="diaryHistory">ยังไม่มีข้อมูล</div>
+<button class="red" onclick="clearNewHistory()">ล้างประวัติใหม่</button>
+</div>
+</section>
+
+<!-- BMI -->
 <section id="bmi">
 <h2>⚖️ เครื่องคำนวณ BMI</h2>
 <div class="card">
-<label>ส่วนสูง (เซนติเมตร)</label><input id="height" type="number" placeholder="เช่น 165" min="100" max="250">
-<label>น้ำหนัก (กิโลกรัม)</label><input id="weight" type="number" placeholder="เช่น 60" min="10" max="500">
+<label>ส่วนสูง (เซนติเมตร)</label>
+<input id="height" type="number" placeholder="เช่น 165" min="100" max="250">
+<label>น้ำหนัก (กิโลกรัม)</label>
+<input id="weight" type="number" placeholder="เช่น 60" min="10" max="500">
 <button onclick="calculateBMI()">คำนวณ BMI</button>
 <div id="bmiResult" class="result" hidden></div>
 <p class="muted">เกณฑ์อ้างอิงสำหรับผู้ใหญ่ตามเกณฑ์เอเชีย ไม่เหมาะสำหรับเด็กและวัยรุ่น หญิงตั้งครรภ์ หรือนำไปใช้วินิจฉัยโรค</p>
 </div>
 </section>
 
+<!-- น้ำ -->
 <section id="water">
 <h2>💧 ระบบติดตามการดื่มน้ำ</h2>
 <div class="card">
 <p>เป้าหมายตัวอย่างของวันนี้</p>
-<div class="big"><span id="waterCount">0</span> / <span id="waterGoalText">8</span> แก้ว</div>
+<div class="big"><span id="waterCount">0</span> / 8 แก้ว</div>
 <div class="progress"><div class="bar" id="waterBar"></div></div>
 <button class="green" onclick="changeWater(1)">＋ เพิ่ม 1 แก้ว</button>
 <button class="secondary" onclick="changeWater(-1)">－ ลด 1 แก้ว</button>
 <button class="secondary" onclick="resetWater()">เริ่มนับใหม่</button>
-<p class="muted">ปรับเป้าหมายให้เหมาะกับตนเองได้ ปริมาณน้ำที่ต้องการแตกต่างกันตามบุคคล อาหาร กิจกรรม และสภาพอากาศ</p>
+<p class="muted">ปริมาณน้ำที่เหมาะสมแตกต่างกันตามบุคคล กิจกรรม อาหาร และสภาพอากาศ</p>
 </div>
 </section>
 
+<!-- ออกกำลังกาย -->
 <section id="exercise">
 <h2>🏃 ระบบบันทึกการออกกำลังกาย</h2>
 <div class="card">
 <label>ประเภทกิจกรรม</label>
-<select id="activity"><option>เดิน</option><option>วิ่ง</option><option>ปั่นจักรยาน</option><option>ว่ายน้ำ</option><option>โยคะ</option><option>เต้นแอโรบิก</option><option>อื่น ๆ</option></select>
+<select id="activity">
+<option>เดิน</option><option>วิ่ง</option><option>ปั่นจักรยาน</option>
+<option>ว่ายน้ำ</option><option>โยคะ</option><option>เต้นแอโรบิก</option><option>อื่น ๆ</option>
+</select>
 <label>ระยะเวลา (นาที)</label>
 <input id="minutes" type="number" min="1" placeholder="เช่น 30">
 <button onclick="addExercise()">บันทึกกิจกรรม</button>
-<div class="result"><b>สรุปกิจกรรมวันนี้</b><p id="exerciseTotal">0 นาที</p><div id="exerciseList">ยังไม่มีรายการ</div></div>
+<div class="result">
+<b>สรุปกิจกรรมที่บันทึก</b>
+<p id="exerciseTotal">0 นาที</p>
+<div id="exerciseList">ยังไม่มีรายการ</div>
+</div>
 <button class="secondary" onclick="clearExercise()">ล้างประวัติในอุปกรณ์นี้</button>
 </div>
 </section>
 
+<!-- แจ้งเตือน -->
 <section id="reminder">
 <h2>⏰ ระบบแจ้งเตือนสุขภาพ</h2>
 <div class="card">
 <p>ตั้งการเตือนให้พักและดื่มน้ำระหว่างใช้งานเว็บไซต์</p>
 <label>เตือนทุกกี่นาที</label>
-<select id="reminderMinutes"><option value="15">15 นาที</option><option value="30" selected>30 นาที</option><option value="60">60 นาที</option><option value="90">90 นาที</option></select>
+<select id="reminderMinutes">
+<option value="15">15 นาที</option>
+<option value="30" selected>30 นาที</option>
+<option value="60">60 นาที</option>
+<option value="90">90 นาที</option>
+</select>
 <button class="green" onclick="startReminder()">เริ่มการเตือน</button>
 <button class="red" onclick="stopReminder()">หยุดการเตือน</button>
 <div id="reminderStatus" class="result">ยังไม่ได้เปิดการเตือน</div>
-<p class="muted">การเตือนทำงานขณะที่หน้าเว็บไซต์เปิดอยู่เท่านั้น หากเบราว์เซอร์พักการทำงานหรือปิดหน้าเว็บ อาจไม่มีการเตือน</p>
+<p class="muted">การเตือนทำงานขณะที่หน้าเว็บไซต์เปิดอยู่เท่านั้น</p>
 </div>
 </section>
 
+<!-- ปฐมพยาบาล -->
 <section id="firstaid">
 <h2>🚑 คู่มือปฐมพยาบาลเบื้องต้น</h2>
 <div class="grid">
-<div class="card"><h3>🔥 แผลไฟไหม้ น้ำร้อนลวก</h3><p>ใช้น้ำสะอาดอุณหภูมิปกติไหลผ่านบริเวณแผลประมาณ 20 นาที ถอดเครื่องประดับที่ไม่ติดแผลออกอย่างระมัดระวัง ห้ามใช้น้ำแข็ง ยาสีฟัน หรือเจาะตุ่มพอง</p></div>
+<div class="card"><h3>🔥 แผลไฟไหม้ น้ำร้อนลวก</h3><p>ใช้น้ำสะอาดอุณหภูมิปกติไหลผ่านบริเวณแผลประมาณ 20 นาที ห้ามใช้น้ำแข็ง ยาสีฟัน หรือเจาะตุ่มพอง หากแผลรุนแรงควรพบแพทย์</p></div>
 <div class="card"><h3>🩸 เลือดออกจากบาดแผล</h3><p>ใช้ผ้าสะอาดหรือผ้าก๊อซกดตรงแผลอย่างต่อเนื่อง หากเลือดออกมากหรือไม่หยุด ให้ขอความช่วยเหลือฉุกเฉิน</p></div>
-<div class="card"><h3>😵 หมดสติ</h3><p>ตรวจดูความปลอดภัย เรียกผู้ป่วยและตรวจการหายใจ โทร 1669 หากไม่หายใจตามปกติ ให้เริ่ม CPR และใช้ AED หากทำได้ โดยทำตามคำแนะนำของเจ้าหน้าที่</p></div>
+<div class="card"><h3>😵 หมดสติ</h3><p>ตรวจดูความปลอดภัย เรียกผู้ป่วยและตรวจการหายใจ โทร 1669 หากไม่หายใจตามปกติ ให้เริ่ม CPR และใช้ AED หากทำได้</p></div>
 <div class="card"><h3>🍽️ สำลักอาหาร</h3><p>หากไอหรือพูดได้ ให้กระตุ้นให้ไอต่อ หากหายใจหรือพูดไม่ได้ ให้ขอความช่วยเหลือฉุกเฉินและปฐมพยาบาลตามแนวทางที่ได้รับการฝึก</p></div>
 </div>
 <div class="danger"><b>🚨 เหตุฉุกเฉินในประเทศไทย โทร 1669</b><br>คู่มือนี้เป็นข้อมูลทั่วไป ไม่ทดแทนการฝึกปฐมพยาบาลหรือคำแนะนำจากบุคลากรทางการแพทย์</div>
 </section>
 
-<section id="nutrition">
-<h2>🥗 คลังความรู้โภชนาการ</h2>
+<!-- ยา -->
+<section id="medicine">
+<h2>💊 คลังความรู้เรื่องยา</h2>
 <div class="grid">
-<div class="card"><div class="icon">🥬</div><h3>ผักและผลไม้</h3><p>รับประทานให้หลากหลายและเลือกชนิดตามฤดูกาล เพื่อให้ได้รับใยอาหาร วิตามิน และแร่ธาตุ</p></div>
-<div class="card"><div class="icon">🍚</div><h3>ข้าวและธัญพืช</h3><p>เลือกธัญพืชไม่ขัดสีเป็นส่วนหนึ่งของมื้ออาหาร เพื่อเพิ่มใยอาหาร</p></div>
-<div class="card"><div class="icon">🥚</div><h3>โปรตีน</h3><p>เลือกแหล่งโปรตีนที่หลากหลาย เช่น ไข่ ปลา ถั่ว และเนื้อสัตว์ไม่ติดมัน</p></div>
-<div class="card"><div class="icon">🧂</div><h3>ลดหวาน มัน เค็ม</h3><p>ลดเครื่องดื่มหวาน อาหารเค็มจัด และอาหารที่มีไขมันอิ่มตัวสูง</p></div>
-<div class="card"><div class="icon">🚰</div><h3>ดื่มน้ำ</h3><p>ดื่มน้ำให้เพียงพอตามความต้องการของร่างกายและสภาพแวดล้อม</p></div>
-<div class="card"><div class="icon">🍽️</div><h3>กินอาหารหลากหลาย</h3><p>เลือกรับประทานอาหารครบหมู่ในสัดส่วนเหมาะสม และคำนึงถึงความต้องการเฉพาะบุคคล</p></div>
+<div class="card"><h3>การใช้ยาอย่างปลอดภัย</h3><p>อ่านฉลากยา ตรวจสอบวันหมดอายุ และใช้ยาตามคำแนะนำของแพทย์หรือเภสัชกร</p></div>
+<div class="card"><h3>การแพ้ยา</h3><p>แจ้งประวัติการแพ้ยาแก่บุคลากรทางการแพทย์ทุกครั้ง หากหน้าหรือลิ้นบวม หรือหายใจลำบาก ให้ขอความช่วยเหลือฉุกเฉิน</p></div>
+<div class="card"><h3>ยาปฏิชีวนะ</h3><p>ยาปฏิชีวนะใช้รักษาการติดเชื้อแบคทีเรียบางชนิด ไม่สามารถรักษาโรคจากไวรัสได้ ไม่ควรซื้อใช้เอง</p></div>
+<div class="card"><h3>ข้อควรระวัง</h3><p>ไม่ใช้ยาของผู้อื่น ไม่เพิ่มขนาดยาเอง และสอบถามเภสัชกรเมื่อไม่แน่ใจเกี่ยวกับการใช้ยา</p></div>
+<div class="card"><h3>การเก็บรักษายา</h3><p>เก็บยาตามคำแนะนำบนฉลาก ให้พ้นมือเด็ก และไม่ใช้ยาที่หมดอายุหรือมีลักษณะเปลี่ยนแปลงผิดปกติ</p></div>
+<div class="card"><h3>การใช้ยาร่วมกัน</h3><p>แจ้งแพทย์หรือเภสัชกรเกี่ยวกับยา อาหารเสริม และสมุนไพรที่ใช้อยู่ เพื่อป้องกันปฏิกิริยาระหว่างผลิตภัณฑ์</p></div>
 </div>
 </section>
 
+<!-- โภชนาการ -->
+<section id="nutrition">
+<h2>🥗 คลังความรู้โภชนาการ</h2>
+<div class="grid">
+<div class="card"><div class="icon">🥬</div><h3>ผักและผลไม้</h3><p>รับประทานให้หลากหลาย เพื่อให้ได้รับใยอาหาร วิตามิน และแร่ธาตุ</p></div>
+<div class="card"><div class="icon">🍚</div><h3>ข้าวและธัญพืช</h3><p>เลือกธัญพืชไม่ขัดสีเป็นส่วนหนึ่งของมื้ออาหาร</p></div>
+<div class="card"><div class="icon">🥚</div><h3>โปรตีน</h3><p>เลือกแหล่งโปรตีนที่หลากหลาย เช่น ไข่ ปลา ถั่ว และเนื้อสัตว์ไม่ติดมัน</p></div>
+<div class="card"><div class="icon">🧂</div><h3>ลดหวาน มัน เค็ม</h3><p>ลดเครื่องดื่มหวาน อาหารเค็มจัด และอาหารที่มีไขมันอิ่มตัวสูง</p></div>
+<div class="card"><div class="icon">🚰</div><h3>ดื่มน้ำ</h3><p>ดื่มน้ำให้เหมาะสมกับความต้องการของร่างกายและสภาพแวดล้อม</p></div>
+<div class="card"><div class="icon">🍽️</div><h3>กินอาหารหลากหลาย</h3><p>เลือกรับประทานอาหารครบหมู่ในสัดส่วนเหมาะสม</p></div>
+</div>
+</section>
+
+<!-- ความรู้ -->
 <section id="knowledge">
 <h2>📚 ความรู้สุขภาพทั่วไป</h2>
 <div class="grid">
@@ -191,6 +510,7 @@ a{color:#087ac7}
 </div>
 </section>
 
+<!-- แบบทดสอบ -->
 <section id="quiz">
 <h2>🧠 แบบทดสอบความรู้สุขภาพ</h2>
 <div class="card">
@@ -201,32 +521,49 @@ a{color:#087ac7}
 </div>
 </section>
 
+<!-- ความคิดเห็น -->
 <section id="feedback">
 <h2>⭐ ความคิดเห็นและข้อเสนอแนะ</h2>
 <div class="card">
 <label>ให้คะแนนเว็บไซต์</label>
-<select id="rating"><option value="5">⭐⭐⭐⭐⭐ ดีมาก</option><option value="4">⭐⭐⭐⭐ ดี</option><option value="3">⭐⭐⭐ ปานกลาง</option><option value="2">⭐⭐ ควรปรับปรุง</option><option value="1">⭐ ต้องปรับปรุงมาก</option></select>
+<select id="rating">
+<option value="5">⭐⭐⭐⭐⭐ ดีมาก</option>
+<option value="4">⭐⭐⭐⭐ ดี</option>
+<option value="3">⭐⭐⭐ ปานกลาง</option>
+<option value="2">⭐⭐ ควรปรับปรุง</option>
+<option value="1">⭐ ต้องปรับปรุงมาก</option>
+</select>
 <label>ความคิดเห็น</label>
 <textarea id="comment" rows="4" placeholder="เขียนข้อเสนอแนะของคุณ..."></textarea>
 <button onclick="sendFeedback()">บันทึกความคิดเห็น</button>
 <div id="feedbackResult" class="result" hidden></div>
-<p class="muted">ข้อมูลตัวอย่างจะบันทึกในเบราว์เซอร์ของอุปกรณ์นี้ ไม่ได้ส่งให้ผู้จัดทำเว็บไซต์</p>
+<p class="muted">ข้อมูลจะบันทึกในเบราว์เซอร์ของอุปกรณ์นี้ ไม่ได้ส่งให้ผู้จัดทำเว็บไซต์</p>
 </div>
 </section>
 
+<!-- เกี่ยวกับเรา -->
 <section id="about">
 <h2>ℹ️ เกี่ยวกับ Smart Health</h2>
 <div class="card">
 <h3>ที่มาและความสำคัญ</h3>
-<p>Smart Health จัดทำขึ้นเพื่อเป็นเว็บไซต์ต้นแบบที่รวบรวมความรู้และเครื่องมือส่งเสริมสุขภาพ ช่วยให้ผู้ใช้งานเรียนรู้และทดลองติดตามพฤติกรรมสุขภาพของตนเอง</p>
+<p>Smart Health จัดทำขึ้นเพื่อเป็นเว็บไซต์ต้นแบบที่รวบรวมความรู้และเครื่องมือส่งเสริมสุขภาพ ช่วยให้ผู้ใช้งานเรียนรู้และทดลองติดตามพฤติกรรมสุขภาพของตนเอง รวมถึงทำความเข้าใจการดูแลอาการเจ็บป่วยเบื้องต้น</p>
 <h3>วัตถุประสงค์</h3>
-<ul><li>เผยแพร่ความรู้ด้านสุขภาพ</li><li>ส่งเสริมการดูแลสุขภาพในชีวิตประจำวัน</li><li>พัฒนาเว็บไซต์ที่ใช้งานง่ายและเข้าถึงได้</li><li>ประยุกต์ใช้เทคโนโลยีในการนำเสนอข้อมูลสุขภาพ</li></ul>
+<ul>
+<li>เผยแพร่ความรู้ด้านสุขภาพ</li>
+<li>ส่งเสริมการดูแลสุขภาพในชีวิตประจำวัน</li>
+<li>ช่วยให้ผู้ใช้งานเข้าใจวิธีดูแลอาการเบื้องต้น</li>
+<li>ส่งเสริมให้รู้จักสังเกตสัญญาณอันตรายและขอความช่วยเหลือ</li>
+<li>พัฒนาเว็บไซต์ที่ใช้งานง่ายและเข้าถึงได้</li>
+</ul>
 <h3>กลุ่มเป้าหมาย</h3>
 <p>ประชาชนทั่วไปและผู้สนใจเรียนรู้เรื่องสุขภาพ</p>
 </div>
 </section>
 
-<div class="notice">⚠️ เว็บไซต์นี้จัดทำเพื่อการศึกษาและให้ข้อมูลทั่วไป ไม่ใช่เครื่องมือวินิจฉัยหรือรักษาโรค หากมีอาการรุนแรงหรือฉุกเฉินให้ติดต่อบุคลากรทางการแพทย์ทันที</div>
+<div class="notice">
+⚠️ เว็บไซต์นี้จัดทำเพื่อการศึกษาและให้ข้อมูลทั่วไป ไม่ใช่เครื่องมือวินิจฉัยหรือรักษาโรค หากมีอาการรุนแรงหรือฉุกเฉินให้ติดต่อบุคลากรทางการแพทย์ทันที
+</div>
+
 </main>
 
 <footer>
@@ -237,63 +574,390 @@ a{color:#087ac7}
 
 <script>
 const $=id=>document.getElementById(id);
-function getStore(key,def){try{let x=localStorage.getItem(key);return x===null?def:JSON.parse(x)}catch(e){return def}}
-function saveStore(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+
+function getStore(key,def){
+ try{
+  let x=localStorage.getItem(key);
+  return x===null?def:JSON.parse(x);
+ }catch(e){return def}
+}
+
+function saveStore(key,val){
+ try{localStorage.setItem(key,JSON.stringify(val))}
+ catch(e){alert('ไม่สามารถบันทึกข้อมูลได้ พื้นที่จัดเก็บอาจเต็ม')}
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function today(){
+ return new Date().toLocaleString('th-TH');
+}
+
+/* คู่มือดูแลอาการ */
+
+const guides=[
+ {name:'ปวดศีรษะ',key:'headache',detail:'พักผ่อนในบริเวณที่สงบ ดื่มน้ำให้เพียงพอ และลดการใช้สายตา หากปวดรุนแรงฉับพลัน มีแขนขาอ่อนแรง สับสน หรือมีไข้ร่วมกับคอแข็ง ให้ไปโรงพยาบาลทันที'},
+ {name:'มีไข้',key:'fever',detail:'พักผ่อน ดื่มน้ำ และวัดอุณหภูมิเป็นระยะ หากซึมลง หายใจลำบาก หรือชัก ให้ขอความช่วยเหลือทันที'},
+ {name:'ไอ',key:'cough',detail:'ดื่มน้ำ พักผ่อน หลีกเลี่ยงฝุ่นและควัน หากหายใจลำบาก เจ็บหน้าอก หรือไอเป็นเลือด ควรพบแพทย์'},
+ {name:'เจ็บคอ',key:'throat',detail:'จิบน้ำ พักเสียง และหลีกเลี่ยงสิ่งระคายเคือง หากกลืนหรือหายใจลำบากให้พบแพทย์'},
+ {name:'ปวดท้อง',key:'stomach',detail:'สังเกตตำแหน่งและลักษณะอาการ หากปวดรุนแรงเฉียบพลัน ท้องแข็ง หรือถ่ายเป็นเลือด ให้ไปโรงพยาบาล'},
+ {name:'อ่อนเพลีย',key:'tired',detail:'พักผ่อน ดื่มน้ำ และรับประทานอาหารให้เหมาะสม หากอ่อนเพลียมากผิดปกติหรือเป็นต่อเนื่อง ควรพบแพทย์'},
+ {name:'ท้องเสีย',key:'diarrhea',detail:'จิบน้ำเกลือแร่ ORS ที่ผสมตามฉลาก หากมีอาการขาดน้ำ ซึม หรือถ่ายเป็นเลือด ควรพบแพทย์'},
+ {name:'เวียนศีรษะ',key:'dizzy',detail:'นั่งหรือนอนพัก ลุกเปลี่ยนท่าช้า ๆ และหลีกเลี่ยงการขับรถ หากหมดสติหรือมีอาการทางระบบประสาทให้ขอความช่วยเหลือฉุกเฉิน'},
+ {name:'คลื่นไส้หรืออาเจียน',key:'vomit',detail:'จิบน้ำหรือ ORS ทีละน้อย หากอาเจียนเป็นเลือด ซึม หรือมีอาการขาดน้ำให้พบแพทย์'},
+ {name:'ผื่นคัน',key:'rash',detail:'หลีกเลี่ยงสิ่งที่สงสัยว่าเป็นสาเหตุและไม่เกาผื่น หากมีหน้าหรือลิ้นบวม หรือหายใจลำบาก ให้โทร 1669'}
+];
+
+function renderGuides(filter=''){
+ const list=$('guideList');
+ list.replaceChildren();
+ const found=guides.filter(g=>g.name.includes(filter));
+ if(!found.length){
+  list.textContent='ไม่พบข้อมูลอาการที่ค้นหา';
+  return;
+ }
+ found.forEach(g=>{
+  const card=document.createElement('div');
+  card.className='card';
+  const title=document.createElement('h3');
+  title.textContent='🩺 '+g.name;
+  const detail=document.createElement('p');
+  detail.textContent=g.detail;
+  card.append(title,detail);
+  list.appendChild(card);
+ });
+}
+
+function searchGuides(){
+ renderGuides($('guideSearch').value.trim());
+}
+renderGuides();
+
+/* ประเมินอาการ */
+
+const symptomAdvice={
+ fever:'พักผ่อน ดื่มน้ำ และวัดอุณหภูมิเป็นระยะ',
+ headache:'พักผ่อนในที่สงบ ดื่มน้ำให้เพียงพอ และลดการใช้สายตา',
+ cough:'ดื่มน้ำ พักผ่อน และหลีกเลี่ยงฝุ่นหรือควัน',
+ throat:'จิบน้ำและพักเสียง หลีกเลี่ยงสิ่งระคายเคือง',
+ stomach:'สังเกตตำแหน่งและลักษณะอาการ หากปวดมากควรพบแพทย์',
+ tired:'พักผ่อน รับประทานอาหารให้เหมาะสม และสังเกตอาการ',
+ diarrhea:'จิบน้ำเกลือแร่ ORS ที่ผสมตามฉลาก',
+ dizzy:'นั่งหรือนอนพักและหลีกเลี่ยงการขับรถ',
+ vomit:'จิบน้ำหรือ ORS ทีละน้อยบ่อย ๆ',
+ rash:'หลีกเลี่ยงสิ่งที่สงสัยว่าเป็นสาเหตุและไม่เกาผื่น',
+ chest:'อาการเจ็บหน้าอกอาจเป็นสัญญาณอันตราย ควรได้รับการประเมินโดยเร็ว',
+ breath:'อาการหายใจลำบากเป็นสัญญาณอันตราย ควรขอความช่วยเหลือฉุกเฉิน',
+ other:'สังเกตอาการและปรึกษาบุคลากรทางการแพทย์หากไม่ดีขึ้น'
+};
 
 function assess(){
- let s=$('symptomType').value,d=$('duration').value,v=$('severity').value,a=$('danger').value;
- let r='ข้อมูลที่เลือก: '+s+'\nระยะเวลา: '+d+'\nความรุนแรง: '+v+'\n\n';
- if(!s){alert('กรุณาเลือกอาการ');return}
- if(a==='yes')r+='⚠️ อาจมีสัญญาณอันตราย ควรขอความช่วยเหลือฉุกเฉินทันที โทร 1669 ในประเทศไทย';
- else if(a==='unknown'||v==='รุนแรง')r+='ควรได้รับการประเมินจากบุคลากรทางการแพทย์โดยเร็ว หากอาการฉุกเฉิน โทร 1669';
- else r+='โปรดติดตามอาการ พักผ่อนและดูแลตนเอง หากอาการแย่ลง ไม่ดีขึ้น หรือกังวล ควรปรึกษาบุคลากรทางการแพทย์';
- $('symptomResult').hidden=false;$('symptomResult').textContent=r+'\n\nระบบนี้ไม่สามารถวินิจฉัยโรคหรือยืนยันว่าปลอดภัยได้';
+ const symptom=$('symptomType').value;
+ const location=$('bodyLocation').value;
+ const duration=$('duration').value;
+ const severity=$('severity').value;
+ const extra=$('extraSymptoms').value.trim();
+ const other=$('otherSymptoms').value;
+ const uncertain=$('danger').value==='unknown';
+
+ if(!symptom){
+  alert('กรุณาเลือกอาการ');
+  return;
+ }
+
+ const flags=[
+  ...document.querySelectorAll('.warningSymptom:checked')
+ ].map(x=>x.value);
+
+ const emergency=flags.length>0||
+ symptom==='breath'||
+ symptom==='chest';
+
+ const urgent=severity==='รุนแรง';
+
+ let result=
+ 'อาการ: '+$('symptomType').selectedOptions[0].text+
+ '\nตำแหน่ง: '+(location||'ไม่ได้ระบุ')+
+ '\nระยะเวลา: '+duration+
+ '\nระดับความรุนแรง: '+severity+
+ '\nอาการเพิ่มเติม: '+(extra||other||'ไม่ได้ระบุ')+
+ '\n\n';
+
+ let status='';
+
+ if(emergency){
+  status='🚨 พบข้อมูลสัญญาณอันตราย\n';
+  result+=status+
+  'ควรขอความช่วยเหลือทางการแพทย์ฉุกเฉินทันที หากกำลังมีอาการในประเทศไทย โทร 1669\n'+
+  'อย่ารอผลประเมินจากเว็บไซต์';
+ }else if(urgent){
+  status='ควรได้รับการประเมินจากบุคลากรทางการแพทย์โดยเร็ว\n';
+  result+=status+
+  'เนื่องจากระบุว่าอาการมีความรุนแรง หากอาการกำลังแย่ลงหรือมีสัญญาณฉุกเฉิน ให้โทร 1669';
+ }else if(uncertain){
+  status='ข้อมูลยังไม่ชัดเจน\n';
+  result+=status+
+  'คุณไม่แน่ใจว่ามีสัญญาณอันตรายหรือไม่ ควรติดต่อบุคลากรทางการแพทย์เพื่อประเมิน ไม่ควรสรุปว่าไม่มีความเสี่ยง';
+ }else{
+  status='คำแนะนำเบื้องต้น\n';
+  result+=status+
+  '• '+(symptomAdvice[symptom]||'พักผ่อนและสังเกตอาการ')+
+  '\n• บันทึกการเปลี่ยนแปลงของอาการ'+
+  '\n• หลีกเลี่ยงการซื้อยารับประทานเองโดยไม่ทราบข้อควรระวัง';
+
+  if(duration==='4–7 วัน'||duration==='มากกว่า 7 วัน'||severity==='ปานกลาง'){
+   result+='\n\nควรติดต่อบุคลากรทางการแพทย์เพื่อประเมิน โดยเฉพาะหากอาการไม่ดีขึ้นหรือแย่ลง';
+  }else{
+   result+='\n\nหากอาการไม่ดีขึ้น แย่ลง หรือมีอาการใหม่ ควรพบแพทย์';
+  }
+ }
+
+ result+='\n\nหมายเหตุ: ระบบนี้ให้ข้อมูลทั่วไป ไม่สามารถวินิจฉัยโรคหรือยืนยันว่าปลอดภัยได้';
+
+ const output=$('symptomResult');
+ output.hidden=false;
+ output.textContent=result;
+
+ const data=getStore('sh_assessments',[]);
+ data.unshift({
+  date:today(),
+  symptom:$('symptomType').selectedOptions[0].text,
+  location:location,
+  duration:duration,
+  severity:severity,
+  result:result
+ });
+ saveStore('sh_assessments',data.slice(0,100));
+ renderNewHistory();
 }
+
+/* บันทึกอุณหภูมิ */
+
+function saveTemperature(){
+ const value=Number($('bodyTemp').value);
+ if(!Number.isFinite(value)||value<30||value>45){
+  alert('กรุณากรอกอุณหภูมิระหว่าง 30–45 องศา');
+  return;
+ }
+
+ const data=getStore('sh_temperatures',[]);
+ data.unshift({
+  value:value,
+  note:$('tempNote').value.trim(),
+  date:today()
+ });
+ saveStore('sh_temperatures',data.slice(0,100));
+
+ $('tempResult').hidden=false;
+ $('tempResult').textContent='บันทึกอุณหภูมิ '+value+' °C เรียบร้อยแล้ว';
+ $('bodyTemp').value='';
+ $('tempNote').value='';
+ renderNewHistory();
+}
+
+/* บันทึกอาการและติดตามการฟื้นตัว */
+
+function saveDiary(){
+ const text=$('diaryText').value.trim();
+ if(!text){
+  alert('กรุณากรอกรายละเอียดอาการ');
+  return;
+ }
+
+ const data=getStore('sh_diaries',[]);
+ data.unshift({
+  text:text,
+  level:$('diaryLevel').value,
+  progress:$('diaryProgress').value,
+  date:today()
+ });
+ saveStore('sh_diaries',data.slice(0,100));
+
+ $('diaryResult').hidden=false;
+ $('diaryResult').textContent='บันทึกอาการเรียบร้อยแล้ว';
+ $('diaryText').value='';
+ renderNewHistory();
+}
+
+/* ประวัติสุขภาพ */
+
+function renderNewHistory(){
+ const groups=[
+  ['assessmentHistory','sh_assessments',x=>
+   x.date+' — '+x.symptom+' / '+(x.location||'ไม่ระบุ')+' / '+x.severity],
+  ['temperatureHistory','sh_temperatures',x=>
+   x.date+' — '+x.value+' °C '+(x.note||'')],
+  ['diaryHistory','sh_diaries',x=>
+   x.date+' — '+x.text+' / '+x.level+' / '+x.progress]
+ ];
+
+ groups.forEach(([id,key,format])=>{
+  const el=$(id);
+  if(!el)return;
+  const data=getStore(key,[]);
+  el.replaceChildren();
+
+  if(!data.length){
+   el.textContent='ยังไม่มีข้อมูล';
+   return;
+  }
+
+  data.forEach(x=>{
+   const div=document.createElement('div');
+   div.className='item';
+   div.textContent=format(x);
+   el.appendChild(div);
+  });
+ });
+}
+
+function clearNewHistory(){
+ if(!confirm('ต้องการลบประวัติการประเมิน อุณหภูมิ และบันทึกอาการที่เพิ่มใหม่ทั้งหมดหรือไม่?'))return;
+
+ ['sh_assessments','sh_temperatures','sh_diaries']
+ .forEach(k=>localStorage.removeItem(k));
+
+ renderNewHistory();
+}
+
+renderNewHistory();
+
+/* BMI */
+
 function calculateBMI(){
- let h=Number($('height').value),w=Number($('weight').value);
- if(!h||!w||h<100||h>250||w<10||w>500){alert('กรุณากรอกส่วนสูง 100–250 ซม. และน้ำหนัก 10–500 กก.');return}
- let bmi=w/((h/100)**2),cat=bmi<18.5?'น้ำหนักน้อย':bmi<23?'ปกติ':bmi<25?'น้ำหนักเกิน':bmi<30?'อ้วนระดับ 1':'อ้วนระดับ 2';
- $('bmiResult').hidden=false;$('bmiResult').textContent='BMI ของคุณ = '+bmi.toFixed(1)+'\nเกณฑ์: '+cat+'\n\nเป็นการประเมินเบื้องต้นสำหรับผู้ใหญ่เท่านั้น ไม่ใช่การวินิจฉัยโรค';
+ const h=Number($('height').value);
+ const w=Number($('weight').value);
+
+ if(!Number.isFinite(h)||!Number.isFinite(w)||h<100||h>250||w<10||w>500){
+  alert('กรุณากรอกส่วนสูง 100–250 ซม. และน้ำหนัก 10–500 กก.');
+  return;
+ }
+
+ const bmi=w/((h/100)**2);
+ const cat=bmi<18.5?'น้ำหนักน้อย':
+ bmi<23?'ปกติ':
+ bmi<25?'น้ำหนักเกิน':
+ bmi<30?'อ้วนระดับ 1':'อ้วนระดับ 2';
+
+ $('bmiResult').hidden=false;
+ $('bmiResult').textContent=
+ 'BMI ของคุณ = '+bmi.toFixed(1)+
+ '\nเกณฑ์: '+cat+
+ '\n\nเป็นการประเมินเบื้องต้นสำหรับผู้ใหญ่เท่านั้น ไม่ใช่การวินิจฉัยโรค';
 }
+
+/* ดื่มน้ำ */
+
 let water=getStore('sh_water',0);
+
 function renderWater(){
  $('waterCount').textContent=water;
  $('waterBar').style.width=Math.min(100,water/8*100)+'%';
 }
-function changeWater(n){water=Math.max(0,water+n);saveStore('sh_water',water);renderWater()}
-function resetWater(){if(confirm('เริ่มนับจำนวนแก้วน้ำใหม่หรือไม่?')){water=0;saveStore('sh_water',water);renderWater()}}
+
+function changeWater(n){
+ water=Math.max(0,water+n);
+ saveStore('sh_water',water);
+ renderWater();
+}
+
+function resetWater(){
+ if(confirm('เริ่มนับจำนวนแก้วน้ำใหม่หรือไม่?')){
+  water=0;
+  saveStore('sh_water',water);
+  renderWater();
+ }
+}
 renderWater();
 
+/* ออกกำลังกาย */
+
 let exercises=getStore('sh_exercises',[]);
+
 function renderExercise(){
- $('exerciseTotal').textContent=exercises.reduce((a,x)=>a+x.minutes,0)+' นาที';
- $('exerciseList').innerHTML=exercises.length?exercises.map(x=>'<div class="item">'+escapeHTML(x.activity)+' — '+x.minutes+' นาที</div>').join(''):'ยังไม่มีรายการ';
+ $('exerciseTotal').textContent=
+ exercises.reduce((a,x)=>a+x.minutes,0)+' นาที';
+
+ $('exerciseList').replaceChildren();
+
+ if(!exercises.length){
+  $('exerciseList').textContent='ยังไม่มีรายการ';
+  return;
+ }
+
+ exercises.forEach(x=>{
+  const div=document.createElement('div');
+  div.className='item';
+  div.textContent=x.activity+' — '+x.minutes+' นาที';
+  $('exerciseList').appendChild(div);
+ });
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 function addExercise(){
- let a=$('activity').value,m=Number($('minutes').value);
- if(!m||m<1||m>1440){alert('กรุณากรอกระยะเวลา 1–1440 นาที');return}
- exercises.push({activity:a,minutes:m});saveStore('sh_exercises',exercises);$('minutes').value='';renderExercise();
+ const activity=$('activity').value;
+ const minutes=Number($('minutes').value);
+
+ if(!Number.isFinite(minutes)||minutes<1||minutes>1440){
+  alert('กรุณากรอกระยะเวลา 1–1440 นาที');
+  return;
+ }
+
+ exercises.push({activity,minutes,date:today()});
+ saveStore('sh_exercises',exercises);
+ $('minutes').value='';
+ renderExercise();
 }
-function clearExercise(){if(confirm('ล้างประวัติการออกกำลังกายหรือไม่?')){exercises=[];saveStore('sh_exercises',exercises);renderExercise()}}
+
+function clearExercise(){
+ if(confirm('ล้างประวัติการออกกำลังกายหรือไม่?')){
+  exercises=[];
+  saveStore('sh_exercises',exercises);
+  renderExercise();
+ }
+}
 renderExercise();
 
+/* แจ้งเตือน */
+
 let reminderTimer=null;
+
 function startReminder(){
  stopReminder();
- let mins=Number($('reminderMinutes').value);
- $('reminderStatus').textContent='เปิดการเตือนทุก '+mins+' นาที ขณะที่เว็บไซต์ทำงานอยู่';
+
+ const mins=Number($('reminderMinutes').value);
+ $('reminderStatus').textContent=
+ 'เปิดการเตือนทุก '+mins+' นาที ขณะที่เว็บไซต์ทำงานอยู่';
+
  reminderTimer=setInterval(()=>{
   $('reminderStatus').textContent='🔔 ถึงเวลาพักสายตาและจิบน้ำแล้ว!';
-  if('Notification' in window && Notification.permission==='granted'){
-   try{new Notification('Smart Health',{body:'ถึงเวลาพักและดื่มน้ำแล้ว 💧'})}catch(e){}
+
+  if('Notification' in window&&Notification.permission==='granted'){
+   try{
+    new Notification('Smart Health',{
+     body:'ถึงเวลาพักและดื่มน้ำแล้ว 💧'
+    });
+   }catch(e){}
   }
  },mins*60*1000);
- if('Notification' in window && Notification.permission==='default'){
+
+ if('Notification' in window&&Notification.permission==='default'){
   Notification.requestPermission().catch(()=>{});
  }
 }
-function stopReminder(){if(reminderTimer){clearInterval(reminderTimer);reminderTimer=null}$('reminderStatus').textContent='หยุดการเตือนแล้ว'}
+
+function stopReminder(){
+ if(reminderTimer){
+  clearInterval(reminderTimer);
+  reminderTimer=null;
+ }
+ $('reminderStatus').textContent='หยุดการเตือนแล้ว';
+}
+
+/* แบบทดสอบ */
 
 const questions=[
  {q:'การล้างมือช่วยลดอะไร?',o:['การแพร่กระจายเชื้อโรค','ความสูง','ความหิว'],a:0,e:'การล้างมือช่วยลดการแพร่กระจายเชื้อโรค'},
@@ -302,33 +966,92 @@ const questions=[
  {q:'อาหารที่ดีควรมีลักษณะอย่างไร?',o:['กินอาหารชนิดเดียว','หลากหลายและสมดุล','งดผักผลไม้'],a:1,e:'ควรกินอาหารหลากหลายและสมดุล'},
  {q:'หากมีอาการฉุกเฉินในประเทศไทยควรโทรเบอร์ใด?',o:['1111','1669','191'],a:1,e:'หมายเลขการแพทย์ฉุกเฉินคือ 1669'}
 ];
+
 function renderQuiz(){
- $('quizArea').innerHTML=questions.map((q,i)=>'<div class="item"><b>'+(i+1)+'. '+q.q+'</b>'+q.o.map((o,j)=>'<label style="display:block;font-weight:normal"><input style="width:auto" type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('')+'</div>').join('');
-}
-function checkQuiz(){
- let score=0,details=[];
+ $('quizArea').replaceChildren();
+
  questions.forEach((q,i)=>{
-  let ans=document.querySelector('input[name="q'+i+'"]:checked');
-  if(!ans){details.push('ข้อ '+(i+1)+': ยังไม่ได้ตอบ');return}
+  const box=document.createElement('div');
+  box.className='item';
+
+  const title=document.createElement('b');
+  title.textContent=(i+1)+'. '+q.q;
+  box.appendChild(title);
+
+  q.o.forEach((option,j)=>{
+   const label=document.createElement('label');
+   label.className='checkline';
+   label.style.fontWeight='normal';
+
+   const input=document.createElement('input');
+   input.type='radio';
+   input.name='q'+i;
+   input.value=j;
+
+   label.append(input,document.createTextNode(option));
+   box.appendChild(label);
+  });
+
+  $('quizArea').appendChild(box);
+ });
+}
+
+function checkQuiz(){
+ let score=0;
+ let details=[];
+
+ questions.forEach((q,i)=>{
+  const ans=document.querySelector('input[name="q'+i+'"]:checked');
+
+  if(!ans){
+   details.push('ข้อ '+(i+1)+': ยังไม่ได้ตอบ');
+   return;
+  }
+
   if(Number(ans.value)===q.a)score++;
   details.push('ข้อ '+(i+1)+': '+q.e);
  });
- if(document.querySelectorAll('#quizArea input:checked').length!==questions.length){alert('กรุณาตอบคำถามให้ครบทั้ง 5 ข้อ');return}
+
+ if(document.querySelectorAll('#quizArea input:checked').length!==questions.length){
+  alert('กรุณาตอบคำถามให้ครบทั้ง 5 ข้อ');
+  return;
+ }
+
  $('quizResult').hidden=false;
- $('quizResult').textContent='คะแนนของคุณ '+score+'/5 คะแนน\n'+(score===5?'ยอดเยี่ยมมาก!':score>=3?'ทำได้ดี ลองทบทวนความรู้อีกครั้ง':'ลองอ่านความรู้สุขภาพแล้วทำใหม่อีกครั้ง')+'\n\n'+details.join('\n');
+ $('quizResult').textContent=
+ 'คะแนนของคุณ '+score+'/5 คะแนน\n'+
+ (score===5?'ยอดเยี่ยมมาก!':score>=3?'ทำได้ดี ลองทบทวนความรู้อีกครั้ง':'ลองอ่านความรู้สุขภาพแล้วทำใหม่อีกครั้ง')+
+ '\n\n'+details.join('\n');
 }
 renderQuiz();
 
+/* ความคิดเห็น */
+
 function sendFeedback(){
- let rating=$('rating').value,comment=$('comment').value.trim();
- if(!comment){alert('กรุณาเขียนความคิดเห็นก่อน');return}
- let data=getStore('sh_feedback',[]);
- data.push({rating:Number(rating),comment:comment,date:new Date().toLocaleDateString('th-TH')});
+ const rating=Number($('rating').value);
+ const comment=$('comment').value.trim();
+
+ if(!comment){
+  alert('กรุณาเขียนความคิดเห็นก่อน');
+  return;
+ }
+
+ const data=getStore('sh_feedback',[]);
+ data.push({
+  rating:rating,
+  comment:comment,
+  date:new Date().toLocaleDateString('th-TH')
+ });
+
  saveStore('sh_feedback',data);
+
  $('feedbackResult').hidden=false;
- $('feedbackResult').textContent='บันทึกความคิดเห็นในอุปกรณ์นี้แล้ว ขอบคุณที่ร่วมพัฒนา Smart Health 💙';
+ $('feedbackResult').textContent=
+ 'บันทึกความคิดเห็นในอุปกรณ์นี้แล้ว ขอบคุณที่ร่วมพัฒนา Smart Health 💙';
+
  $('comment').value='';
 }
 </script>
+
 </body>
 </html>
